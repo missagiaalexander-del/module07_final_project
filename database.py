@@ -182,3 +182,20 @@ def reject_request(db_file, number):
 def all_leads(db_file):
     """Return all staff-entered aircraft search requests."""
     return query_all(db_file, "SELECT * FROM leads ORDER BY lead_id")
+
+def leads_by_status(db_file):
+    """Return how many leads have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS leads FROM leads "
+        "GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def set_lead_max_price(db_file, lead_id, max_price_usd):
+    """Set the maximum budget for one lead."""
+    change(
+        db_file,
+        "UPDATE leads SET max_price_usd = ? WHERE lead_id = ?",
+        (max_price_usd, lead_id),
+    )
