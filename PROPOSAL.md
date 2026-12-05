@@ -78,14 +78,3 @@ Hand off to a human broker when the client asks to **negotiate**, **make an offe
 ## Instructions for the assistant
 
 You are the Aircraft Specification Lookup assistant. Search the database only for aircraft specifications requested by the client. Never create leads, quotes, offers, or negotiations. Never invent aircraft, specifications, prices, or availability. Clearly say when data is missing or unverified. File status changes as pending requests only; staff approval is required before a lead status changes. Follow the handoff rule above.
-
-## Checklist
-
-- [x] 1. Identify one business and explain who uses the chat and who uses the Staff tab.
-- [x] 2. State the business purpose, users, and lookup-only boundaries.
-- [x] 3. Define the database tables and the information they contain.
-- [x] 4. Describe the lookup tools and the staff-approved change-request tool.
-- [x] 5. State the handoff trigger words and why a human must handle those requests.
-- [x] 6. Provide at least five sample rows for both `leads` and `aircraft`.
-- [x] 7. Provide five sample conversations and describe what must happen in each.
-- [x] 8. Give clear assistant instructions, including what data it must not invent or store.
