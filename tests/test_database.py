@@ -91,3 +91,27 @@ def test_rejection_does_not_change_lead(tmp_path):
     assert database.approve_request(db_file, number) == (
         f"Request {number} is already rejected."
     )
+
+def test_leads_by_status_counts_leads(tmp_path):
+    db_file = make_db(tmp_path)
+
+    assert database.leads_by_status(db_file) == [
+        {"status": "new", "leads": 3},
+        {"status": "reviewing", "leads": 2},
+    ]
+
+
+def test_set_lead_max_price_changes_chosen_lead(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.set_lead_max_price(db_file, "L100", 8_000_000)
+
+    assert database.find_lead(db_file, "L100")["max_price_usd"] == 8_000_000
+
+
+def test_set_lead_max_price_leaves_other_leads_unchanged(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.set_lead_max_price(db_file, "L100", 8_000_000)
+
+    assert database.find_lead(db_file, "L101")["max_price_usd"] == 12_000_000
