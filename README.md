@@ -16,10 +16,10 @@ streamlit run app.py
 
 ## Tools and approvals 
 
--lookup_aircraft searches for recorded aircraft specifications
--request_lead_status_change files a pending request; it does not change the lead by itself
--Staff approve or reject status-change requests in the staff lab.
--Requests to negotiate, make an offer, contact a seller guarentee price or availability, or assess airwortheness are handled off to a human broker.
+1. lookup_aircraft searches for recorded aircraft specifications
+2. request_lead_status_change files a pending request; it does not change the lead by itself
+3. Staff approve or reject status-change requests in the staff lab.
+4. Requests to negotiate, make an offer, contact a seller guarantee price or availability, or assess airwortheness are handled off to a human broker.
 
 ## Safety Checklist
 
