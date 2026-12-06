@@ -44,7 +44,7 @@ class SupportChatbot:
         """Refer Broker-omly requests to a human."""
         if self.needs_human(user_message):
             return (
-                "This requests requires a human aviation broker."
+                "This requests requires a human agent from our Brokerage team."
                 "Please contact our Brokerage team directly"
             )
         return self.model_reply()

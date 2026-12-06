@@ -3,6 +3,16 @@
 
 import sqlite3
 
+def reset_database(db_file):
+    """Rebuild the database with the sample data."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS leads")
+    conn.execute("DROP TABLE IF EXISTS aircraft")
+    conn.commit()
+    conn.close()
+
+    create_tables(db_file)
 
 def query_all(db_file, sql, values=()):
     """Run a SELECT and return every row as a dictionary."""
@@ -199,3 +209,7 @@ def set_lead_max_price(db_file, lead_id, max_price_usd):
         "UPDATE leads SET max_price_usd = ? WHERE lead_id = ?",
         (max_price_usd, lead_id),
     )
+
+def all_aircraft(db_file):
+    """Return aircraft records for the Staff view."""
+    return query_all(db_file, "SELECT * FROM aircraft ORDER BY listing_id")
