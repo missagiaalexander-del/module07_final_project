@@ -92,6 +92,7 @@ def test_rejection_does_not_change_lead(tmp_path):
         f"Request {number} is already rejected."
     )
 
+
 def test_leads_by_status_counts_leads(tmp_path):
     db_file = make_db(tmp_path)
 

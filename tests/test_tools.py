@@ -122,6 +122,7 @@ def test_check_request_requires_customer_number(tmp_path):
     )
     assert "waiting" in allowed
 
+
 def test_aircraft_category_alias(tmp_path):
     """Verify that 'light' correctly matches the 'light jet' category."""
     tools = make_tools(tmp_path)
@@ -134,8 +135,7 @@ def test_aircraft_category_alias(tmp_path):
             "min_range_nm": 1800,
         },
         customer(
-            "Find a light jet with at least 7 seats and "
-            "1800 nautical miles of range."
+            "Find a light jet with at least 7 seats and 1800 nautical miles of range."
         ),
     )
 

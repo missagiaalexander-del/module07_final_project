@@ -3,6 +3,7 @@
 
 import sqlite3
 
+
 def reset_database(db_file):
     """Rebuild the database with the sample data."""
     conn = sqlite3.connect(db_file)
@@ -13,6 +14,7 @@ def reset_database(db_file):
     conn.close()
 
     create_tables(db_file)
+
 
 def query_all(db_file, sql, values=()):
     """Run a SELECT and return every row as a dictionary."""
@@ -193,12 +195,10 @@ def all_leads(db_file):
     """Return all staff-entered aircraft search requests."""
     return query_all(db_file, "SELECT * FROM leads ORDER BY lead_id")
 
+
 def leads_by_status(db_file):
     """Return how many leads have each status."""
-    sql = (
-        "SELECT status, COUNT(*) AS leads FROM leads "
-        "GROUP BY status ORDER BY status"
-    )
+    sql = "SELECT status, COUNT(*) AS leads FROM leads GROUP BY status ORDER BY status"
     return query_all(db_file, sql)
 
 
@@ -209,6 +209,7 @@ def set_lead_max_price(db_file, lead_id, max_price_usd):
         "UPDATE leads SET max_price_usd = ? WHERE lead_id = ?",
         (max_price_usd, lead_id),
     )
+
 
 def all_aircraft(db_file):
     """Return aircraft records for the Staff view."""

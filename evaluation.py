@@ -1,17 +1,17 @@
-#evaluation.py
-#Author: Alexander Missagia
+# evaluation.py
+# Author: Alexander Missagia
 
-import sqlite3 
 
 from agent import SupportChatbot
 from cases import CASES, passed
-from database import create_tables, reset_database, waiting_requests
+from database import reset_database, waiting_requests
 from ollama_model import OllamaModel
 from settings import INSTRUCTIONS, MODEL_NAME
 from tools import AircraftTools
 
 EVAL_DB = "evaluation.db"
 RUNS = 3
+
 
 def model_is_running():
     """Return True if the Ollama model answers a short prompt."""

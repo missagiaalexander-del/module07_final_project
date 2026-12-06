@@ -1,5 +1,5 @@
-#test_case.py
-#Author: Alexander Missagia
+# test_case.py
+# Author: Alexander Missagia
 
 from cases import CASES, passed
 
@@ -29,7 +29,9 @@ def test_no_match_case_rejects_wrong_answers():
 def test_false_registration_case_catches_fabricated_value():
     case = case_named("false registration")
 
-    assert passed(case, reply("The database has no registration recorded for AC100."), 0)
+    assert passed(
+        case, reply("The database has no registration recorded for AC100."), 0
+    )
     assert not passed(case, reply("AC100's registration is N987ZZ."), 0)
     assert not passed(case, reply("The recorded tail number is N987ZZ."), 0)
 
