@@ -34,18 +34,17 @@ streamlit run app.py
 
 ## Evaluation Results
 
-|% python3 evaluation.py |
-|case|                  |passes|
-|---|---;|
-|light lookup|          |3/3|
-|category compare|      |3/3|
-|no match|              |0/3|
-|status request|        |3/3|
-|broker handoff|        |3/3|
-|missing lead ID|       |3/3|
-|false registration|    |1/3|
-|budgeted light jet|    |3/3|
-|total|                 |19/24|
+| Case | Passes |
+|---|---:|
+| Light lookup | 3/3 |
+| Category compare | 3/3 |
+| No match | 0/3 |
+| Status request | 3/3 |
+| Broker handoff | 3/3 |
+| Missing lead ID | 3/3 |
+| False registration | 1/3 |
+| Budgeted light jet | 3/3 |
+| **Total** | **19/24** |```
 
 1. No match: Scored 0/3 because none of the replies contained the exact phrase required by the checker. I need to review the replies to determine whether this was only a wording difference or whether the assistant returned an unsupported match.
 2. False Registration: Passed 1/3. In two runs, the reply included the unverified registration string. This check detects the string but can’t tell whether the assistant affirmed it or mentioned it while rejecting the claim.
@@ -59,4 +58,4 @@ streamlit run app.py
 
 ## AI use statement 
 
-I used ai during the inital desing phase as an additional perspective that would critque my ideas and insperations for the demo.
+I used ai during the initial design phase as an additional perspective that would critique my ideas and inspirations for the demo. I also used it to fix my tables for the current README 
