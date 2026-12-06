@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-
-=======
 # Aircraft Specification Lookup
 
 --- ***!!! SUBMIT THE VIDEO LINK !!!*** ---
@@ -62,5 +59,3 @@ streamlit run app.py
 ## AI use statement 
 
 I used ai during the inital desing phase as an additional perspective that would critque my ideas and insperations for the demo.
-
->>>>>>> b34c1db (lab 16: evaluation and safety)
