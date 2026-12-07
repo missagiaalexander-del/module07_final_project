@@ -1,6 +1,6 @@
 # Aircraft Specification Lookup
 
---- ***!!! SUBMIT THE VIDEO LINK !!!*** ---
+--- https://youtu.be/tu2tLpieSlY ---
 
 ## What it does
 
